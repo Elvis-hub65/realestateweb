@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RealEstatePro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><i class="fas fa-home"></i> RealEstatePro</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="properties.html" class="nav-link">Properties</a></li>
+                    <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="auth-buttons" id="authSection">
+                    <button class="auth-btn" onclick="openModal('loginModal')">Login</button>
+                    <button class="auth-btn primary" onclick="openModal('registerModal')">Register</button>
+                </div>
+                <div id="userSection" style="display: none;">
+                    <span id="userName" class="user-greeting">Welcome, User</span>
+                    <button class="auth-btn logout-btn" onclick="logout()">Logout</button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>My Dashboard</h1>
+                <p>Manage your saved properties, recent searches and profile</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-heart"></i> Saved Properties</h3>
+                        <span id="savedCount">0</span>
+                    </div>
+                    <div id="savedProperties" class="properties-grid-small">
+                        <!-- Saved loaded by JS -->
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> Recent Searches</h3>
+                    </div>
+                    <ul id="recentSearches">
+                        <!-- Searches loaded by JS -->
+                    </ul>
+                </div>
+
+                <div class="dashboard-card full">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user"></i> Profile Settings</h3>
+                    </div>
+                    <form class="profile-form">
+                        <input type="text" id="profileName" placeholder="Name" value="John Doe">
+                        <input type="email" id="profileEmail" placeholder="Email" value="john@example.com">
+                        <input type="tel" id="profilePhone" placeholder="Phone" value="(555) 123-4567">
+                        <button type="submit">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form class="auth-form" id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register</h2>
+            <form class="auth-form" id="registerForm">
+                <input type="text" id="regName" placeholder="Full Name" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPassword" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 RealEstatePro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Dashboard specific
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthState();
+            loadDashboardData();
+            setupDashboardEventListeners();
+        });
+
+        function checkAuthState() {
+            if (localStorage.getItem('userLoggedIn') === 'true') {
+                document.getElementById('authSection').style.display = 'none';
+                document.getElementById('userSection').style.display = 'flex';
+                document.getElementById('userName').textContent = localStorage.getItem('userName') || 'User';
+            }
+        }
+
+        function loadDashboardData() {
+            // Saved properties from localStorage
+            const saved = JSON.parse(localStorage.getItem('savedProperties') || '[]');
+            document.getElementById('savedCount').textContent = saved.length;
+            const savedGrid = document.getElementById('savedProperties');
+            savedGrid.innerHTML = '';
+            saved.forEach(id => {
+                const property = window.properties.find(p => p.id === id);
+                if (property) {
+                    const card = document.createElement('div');
+                    card.className = 'property-card-small';
+                    card.innerHTML = `
+                        <img src="${property.image}" alt="${property.title}">
+                        <div>
+                            <h4>${property.title}</h4>
+                            <div>${property.price}</div>
+                            <button onclick="removeSaved(${property.id})" class="small-btn">Remove</button>
+                        </div>
+                    `;
+                    savedGrid.appendChild(card);
+                }
+            });
+
+            // Recent searches
+            const searches = JSON.parse(localStorage.getItem('recentSearches') || '[]');
+            const searchList = document.getElementById('recentSearches');
+            searchList.innerHTML = '';
+            searches.slice(-3).reverse().forEach(search => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="search-results.html?${new URLSearchParams(search).toString()}">${search.location || 'Recent search'}</a>`;
+                searchList.appendChild(li);
+            });
+        }
+
+        function setupDashboardEventListeners() {
+            document.getElementById('profileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                localStorage.setItem('userName', document.getElementById('profileName').value);
+                alert('Profile updated!');
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('userLoggedIn');
+            localStorage.removeItem('userName');
+            location.reload();
+        }
+
+        function removeSaved(id) {
+            let saved = JSON.parse(localStorage.getItem('savedProperties') || '[]');
+            saved = saved.filter(s => s !== id);
+            localStorage.setItem('savedProperties', JSON.stringify(saved));
+            loadDashboardData();
+        }
+    </script>
+</body>
+</html>

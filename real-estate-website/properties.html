@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - RealEstatePro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header (reuse same as index) -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><i class="fas fa-home"></i> RealEstatePro</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="#properties" class="nav-link active">Properties</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Properties Page -->
+    <section id="properties" class="properties-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>All Properties</h1>
+                <p>Browse our extensive collection of properties</p>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <input type="text" id="filterLocation" placeholder="Search by location...">
+                <select id="filterType">
+                    <option>All Types</option>
+                    <option>House</option>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                </select>
+
+                <button onclick="filterProperties()"><i class="fas fa-filter"></i> Filter</button>
+                <button onclick="clearFilters()" style="margin-left: 10px;"><i class="fas fa-times"></i> Clear</button>
+            </div>
+
+            <!-- Properties Grid -->
+            <div class="properties-grid" id="allPropertiesGrid">
+                <!-- Properties loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 RealEstatePro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Additional script for properties page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderAllProperties();
+            
+            // Set active nav
+            document.querySelector('.nav-link.active').classList.remove('active');
+            document.querySelector('a[href="#properties"]').classList.add('active');
+        });
+    </script>
+</body>
+</html>

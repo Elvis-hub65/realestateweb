@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Your Property - RealEstatePro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><i class="fas fa-home"></i> RealEstatePro</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="properties.html" class="nav-link">Properties</a></li>
+                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="auth-buttons" id="authSection">
+                    <button class="auth-btn" onclick="openModal('loginModal')">Login</button>
+                    <button class="auth-btn primary" onclick="openModal('registerModal')">Register</button>
+                </div>
+                <div id="userSection" style="display: none;">
+                    <span id="userName" class="user-greeting">Welcome, User</span>
+                    <button class="auth-btn logout-btn" onclick="logout()">Logout</button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- List Property Form -->
+    <section class="add-property">
+        <div class="container">
+            <div class="page-header">
+                <h1>List Your Property</h1>
+                <p>Add your property to our marketplace and reach thousands of buyers</p>
+            </div>
+
+            <form class="property-form" id="propertyForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Property Title</label>
+                        <input type="text" id="title" placeholder="e.g. Modern 4BR Beach House" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="number" id="price" placeholder="e.g. 850000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="location" placeholder="City, State" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Type</label>
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="House">House</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Beds</label>
+                        <input type="number" id="beds" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Baths</label>
+                        <input type="number" id="baths" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <label>Description</label>
+                    <textarea id="description" rows="6" placeholder="Describe your property..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Property Image</label>
+                        <input type="url" id="image" placeholder="Image URL (e.g. Unsplash)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Status</label>
+                        <select id="status">
+                            <option value="For Sale">For Sale</option>
+                            <option value="For Rent">For Rent</option>
+                            <option value="Sold">Sold</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn large">List Property</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form class="auth-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register</h2>
+            <form class="auth-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 RealEstatePro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthState();
+            const form = document.getElementById('propertyForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const property = {
+                    id: Date.now(), // Temporary ID
+                    title: document.getElementById('title').value,
+                    price: '$' + parseInt(document.getElementById('price').value).toLocaleString(),
+                    location: document.getElementById('location').value,
+                    type: document.getElementById('type').value,
+                    beds: parseInt(document.getElementById('beds').value),
+                    baths: parseInt(document.getElementById('baths').value),
+                    image: document.getElementById('image').value,
+                    description: document.getElementById('description').value,
+                    status: document.getElementById('status').value
+                };
+                
+                // Add to user's listings (localStorage)
+                let userListings = JSON.parse(localStorage.getItem('userListings') || '[]');
+                userListings.unshift(property);
+                localStorage.setItem('userListings', JSON.stringify(userListings));
+                
+                alert('Property listed successfully!');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

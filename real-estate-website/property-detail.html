@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - RealEstatePro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><i class="fas fa-home"></i> RealEstatePro</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="properties.html" class="nav-link">Properties</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="auth-btn" onclick="openModal('loginModal')">Login</button>
+                    <button class="auth-btn primary" onclick="openModal('registerModal')">Register</button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Property Detail -->
+    <section class="property-detail">
+        <div class="container">
+            <button class="back-btn" onclick="history.back()">← Back to Results</button>
+            <div class="property-main">
+                <div class="property-gallery">
+                    <img id="mainImage" src="" alt="Property" class="main-image">
+                    <div class="gallery-thumbs" id="galleryThumbs">
+                        <!-- Thumbs loaded by JS -->
+                    </div>
+                </div>
+                <div class="property-info-detail">
+                    <div class="property-header">
+                        <h1 id="propertyTitle"></h1>
+                        <div id="propertyPrice" class="property-price-detail"></div>
+                    </div>
+                    <div class="property-features">
+
+                        <span class="feature"><i class="fas fa-bath"></i> <span id="baths"></span> Baths</span>
+                        <span class="feature"><i class="fas fa-map-marker-alt"></i> <span id="location"></span></span>
+                        <span class="feature"><i class="fas fa-home"></i> <span id="type"></span></span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="cta-btn large">Schedule Viewing</button>
+                        <button class="property-btn">Contact Agent</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-description">
+                <h2>Description</h2>
+                <p id="description">Loading...</p>
+            </div>
+
+            <div class="property-map">
+                <h2>Location</h2>
+                <iframe id="map" src="" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form class="auth-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register</h2>
+            <form class="auth-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 RealEstatePro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load property detail
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+            loadPropertyDetail(id);
+        });
+
+        function loadPropertyDetail(id) {
+            const property = window.properties.find(p => p.id === id);
+            if (!property) {
+                alert('Property not found');
+                history.back();
+                return;
+            }
+
+            document.getElementById('propertyTitle').textContent = property.title;
+            document.getElementById('propertyPrice').textContent = property.price;
+
+            document.getElementById('baths').textContent = property.baths;
+            document.getElementById('location').textContent = property.location;
+            document.getElementById('type').textContent = property.type;
+            document.getElementById('mainImage').src = property.image;
+            document.getElementById('description').textContent = `Luxurious ${property.title} in ${property.location}. ${property.baths} baths. Perfect for families or investors.`;
+
+            document.getElementById('map').src = `https://www.google.com/maps/embed/v1/place?key=AIzaSyDUMMY&q=${encodeURIComponent(property.location)}`;
+
+            // Gallery thumbs (single image for now)
+            document.getElementById('galleryThumbs').innerHTML = `<img src="${property.image}" onclick="document.getElementById('mainImage').src=this.src" style="cursor:pointer;">`;
+        }
+    </script>
+</body>
+</html>

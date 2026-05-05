@@ -1,0 +1,152 @@
+<ogi!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate - Find Your Dream Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><i class="fas fa-home"></i> RealEstatePro</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="properties.html" class="nav-link">Properties</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="auth-btn" onclick="openModal('loginModal')">Login</button>
+                    <button class="auth-btn primary" onclick="openModal('registerModal')">Register</button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+<!-- Hero Section -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="video/videosluxury.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Find Your Dream Home</h1>
+            <h2>Discover your perfect property with our advanced search and expert guidance.</h2> 
+
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Own A Property -->
+    <section class="careers">
+        <div class="container">
+            <div class="careers-content">
+                <div class="careers-text">
+                    <h2>Own A Property</h2>
+                    <p>RealEstatePro is always looking for passionate individuals to join our growing team of real estate professionals.</p>
+                    <ul>
+                        <li>Competitive salary and commission structure</li>
+                        <li>Comprehensive training programs</li>
+                        <li>Modern office environment</li>
+                        <li>Career growth opportunities</li>
+                    </ul>
+                    <button class="cta-btn" onclick="window.open('https://careers.realestatepro.com', '_blank')">View Openings</button>
+                </div>
+                <div class="careers-image">
+                    <img src="/real-estate-website/images/home.jpg" alt="Own a Property">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Estate Blog -->
+    <section class="blog">
+        <div class="container">
+            <h2 class="section-title">Real Estate Blog</h2
+            <p class="section-subtitle">Stay updated with the latest market trends and expert insights</p>
+            <div class="blog-grid">
+                <article class="blog-post">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Market Trends">
+                    <div class="blog-content">
+                        <span class="blog-date">January 15, 2024</span>
+                        <h3>2024 Housing Market Trends You Need to Know</h3>
+                        <p>Expert analysis of the current real estate landscape and predictions...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-post">
+                    <img src="/real-estate-website/images/1.jpg" alt="Investment">
+                    <div class="blog-content">
+                        <span class="blog-date">January 12, 2024</span>
+                        <h3>Top 5 Real Estate Investment Opportunities in 2024</h3>
+                        <p>Discover the best markets and strategies for real estate investors...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-post">
+                    <img src="/real-estate-website/images/download (1).jpg" alt="First Time Buyer">
+                    <div class="blog-content">
+                        <span class="blog-date">January 10, 2024</span>
+                        <h3>First-Time Homebuyer Guide: Everything You Need</h3>
+                        <p>Complete guide for navigating your first ho
+                            me purchase...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form class="auth-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="openModal('registerModal'); closeModal('loginModal')">Register here</a></p>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register</h2>
+            <form class="auth-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="openModal('loginModal'); closeModal('registerModal')">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 RealEstatePro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

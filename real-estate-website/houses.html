@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houses - RealEstatePro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><i class="fas fa-home"></i> RealEstatePro</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="properties.html" class="nav-link">All Properties</a></li>
+                    <li><a href="houses.html" class="nav-link active">Houses</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="auth-btn" onclick="openModal('loginModal')">Login</button>
+                    <button class="auth-btn primary" onclick="openModal('registerModal')">Register</button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Houses Page -->
+    <section class="properties-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Beautiful Houses</h1>
+                <p>Discover your dream house from our premium collection</p>
+            </div>
+            
+            <!-- Filters (house-specific) -->
+            <div class="filters">
+                <input type="text" id="filterLocation" placeholder="Search houses by location...">
+                <select id="filterBeds">
+                    <option>Beds</option>
+                    <option>1+</option>
+                    <option>2+</option>
+                    <option>3+</option>
+                    <option>4+</option>
+                </select>
+                <button onclick="filterHouses()"><i class="fas fa-filter"></i> Filter</button>
+                <button onclick="clearFilters()" style="margin-left: 10px;"><i class="fas fa-times"></i> Clear</button>
+            </div>
+
+            <div class="properties-grid" id="housesGrid">
+                <!-- Houses loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&amp;times;</span>
+            <h2>Login</h2>
+            <form class="auth-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&amp;times;</span>
+            <h2>Register</h2>
+            <form class="auth-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&amp;copy; 2026 RealEstatePro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Houses page specific
+        document.addEventListener('DOMContentLoaded', function() {
+            renderHouses();
+        });
+
+        function renderHouses(filteredHouses = getHouses()) {
+            const houses = filteredHouses;
+            renderProperties('housesGrid', houses);
+        }
+
+        function getHouses() {
+            return window.properties.filter(p => p.type === 'House');
+        }
+
+        function filterHouses() {
+            const location = document.getElementById('filterLocation').value.toLowerCase();
+            const beds = parseInt(document.getElementById('filterBeds').value) || 0;
+
+            const filtered = getHouses().filter(property => {
+                const matchesLocation = property.location.toLowerCase().includes(location);
+                const matchesBeds = !beds || property.beds >= beds;
+                return matchesLocation &amp;&amp; matchesBeds;
+            });
+
+            renderHouses(filtered);
+        }
+    </script>
+</body>
+</html>
